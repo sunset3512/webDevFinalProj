@@ -1,0 +1,1 @@
+// right panel with clothing categories and cards

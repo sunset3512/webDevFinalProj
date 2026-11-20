@@ -1,0 +1,1 @@
+// left panel with model and drop panel

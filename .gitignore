@@ -1,0 +1,4 @@
+.DS_Store
+.idea/
+/app/config.local.php
+!/database/schema.sql
