@@ -2,3 +2,4 @@
 .idea/
 /app/config.local.php
 !/database/schema.sql
+!/database/seed.sql
