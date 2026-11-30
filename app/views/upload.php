@@ -88,5 +88,14 @@
 
     </form>
 
-    <p id="upload-message" aria-live="polite"></p>
+    <p id="upload-message" aria-live="polite">
+    <?php
+    if(($_GET['upload'] ?? '') === 'success') {
+        echo 'Your clothing item was uploaded successfully!';
+    } 
+    elseif(($_GET['upload'] ?? '') === 'error') {
+        echo 'Something went wrong. Please check your information and try again.';
+    }
+    ?>
+    </p>
 </div>
