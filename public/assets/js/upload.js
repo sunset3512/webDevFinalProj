@@ -7,7 +7,7 @@ const uploadMessage = document.querySelector("#upload-message");
 let currentImageURL = null;
 
 // preview of selected image
-ImageInput.addEventListener("change", () => {
+imageInput.addEventListener("change", () => {
     const file = imageInput.files[0];
 
     if(currentImageURL) {
