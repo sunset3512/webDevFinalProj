@@ -50,7 +50,7 @@ try {
                             $imagePath = htmlspecialchars($garment['image_path'], ENT_QUOTES, 'UTF-8');
                             ?>
 
-                            <figure class="garment-card">
+                            <figure class="garment-card" data-category= "<?= htmlspecialchars($garment['category'], ENT_QUOTES, 'UTF-8') ?>">
                                 <img src="<?= $imagePath ?>" alt="<?= $name ?>" draggable="true">
                                 <figcaption><?= $name ?></figcaption>
                             </figure>
