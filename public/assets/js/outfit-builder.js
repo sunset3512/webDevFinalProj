@@ -62,13 +62,13 @@ outfitSlots.forEach((slot)=>{
         outfitImage.src = clothing.image;
         outfitImage.alt = clothing.name;
         outfitImage.hidden = false;
+        
         removeButton.hidden = false;
         label.hidden = true;
 
         message.textContent = clothing.name + "is now added to your outfit.";
             
     });
-
 });
 
 // removing just one item
@@ -81,6 +81,7 @@ document.querySelectorAll(".remove-item").forEach((button) => {
         outfitImage.removeAttribute("src");
         outfitImage.alt = "";
         outfitImage.hidden = true;
+        
         button.hidden = true;
         label.hidden = false;
 
@@ -88,7 +89,7 @@ document.querySelectorAll(".remove-item").forEach((button) => {
     });
 });
 
-//complete clear
+// complete clear
 clearButton.addEventListener("click", () => {
     outfitSlots.forEach((slot) => {
         const outfitImage = slot.querySelector(".outfit-item");
@@ -105,7 +106,4 @@ clearButton.addEventListener("click", () => {
         message.textContent = "Your outfit is now empty.";
 
     });
-
 });
-
-// handles drag/drop logic and update model view
