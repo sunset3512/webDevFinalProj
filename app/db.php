@@ -1,5 +1,3 @@
-// php connection to mariaDB
-
 <?php
 
 function openDatabase(): mysqli

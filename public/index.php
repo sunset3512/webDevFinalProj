@@ -1,5 +1,80 @@
 <?php
-// main page to bring together outfit builder and clothing closet
+
+// Handle garment uploads before rendering the page.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
+    $savedFile = null;
+    $status = 'error';
+
+    try {
+        require_once __DIR__ . '/../app/db.php';
+
+        $name = trim($_POST['name'] ?? '');
+        $category = $_POST['category'] ?? '';
+        $color = trim($_POST['color'] ?? '');
+        $subtype = trim($_POST['subtype'] ?? '');
+        $image = $_FILES['clothing-image'] ?? null;
+
+        $categories = ['tops', 'bottoms', 'dresses', 'shoes'];
+
+        if ($name === '' || $color === '' || !in_array($category, $categories, true)) {
+            throw new RuntimeException('Missing garment details or invalid category.');
+        }
+
+        if ($image === null || $image['error'] !== UPLOAD_ERR_OK) {
+            throw new RuntimeException('PHP upload error: ' . ($image['error'] ?? 'no file'));
+        }
+
+        $extensions = [
+            'image/png' => 'png',
+            'image/jpeg' => 'jpg',
+            'image/webp' => 'webp',
+        ];
+
+        $imageInfo = getimagesize($image['tmp_name']);
+        $extension = $extensions[$imageInfo['mime'] ?? ''] ?? null;
+
+        if ($extension === null) {
+            throw new RuntimeException('Choose a PNG, JPEG, or WebP image.');
+        }
+
+        $uploadDir = defined('GARMENT_UPLOAD_DIR')
+            ? GARMENT_UPLOAD_DIR
+            : __DIR__ . '/uploads';
+
+        if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
+            throw new RuntimeException('Could not create the uploads folder.');
+        }
+
+        $filename = bin2hex(random_bytes(16)) . '.' . $extension;
+        $destination = $uploadDir . '/' . $filename;
+        $imagePath = 'uploads/' . $filename;
+
+        if (!move_uploaded_file($image['tmp_name'], $destination)) {
+            throw new RuntimeException('Could not save the uploaded image.');
+        }
+
+        $savedFile = $destination;
+
+        $db = openDatabase();
+        $statement = $db->prepare(
+            'INSERT INTO garments (name, category, color, subtype, image_path)
+             VALUES (?, ?, ?, ?, ?)'
+        );
+        $statement->bind_param('sssss', $name, $category, $color, $subtype, $imagePath);
+        $statement->execute();
+
+        $status = 'success';
+    } catch (Throwable $error) {
+        if ($savedFile !== null) {
+            unlink($savedFile);
+        }
+
+        error_log('Garment upload failed: ' . $error->getMessage());
+    }
+
+    header('Location: index.php?upload=' . $status, true, 303);
+    exit;
+}
 
 ?>
 
