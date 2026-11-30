@@ -23,12 +23,12 @@
         <section class="builder-panel" aria-labelledby="builder-heading">
             <h2 id="builder-heading">Outfit Builder</h2>
             <?php require __DIR__ . '/../app/views/outfit-builder.php'; ?>
+            <?php require __DIR__ . '/../app/views/upload.php'; ?>
         </section>
 
         <section class="closet-panel" aria-labelledby="closet-heading">
             <h2 id="closet-heading">My Closet</h2>
             <?php require __DIR__ . '/../app/views/closet.php'; ?>
-            <?php require __DIR__ . '/../app/views/upload.php'; ?>
         </section>
     </main>
 </body>
