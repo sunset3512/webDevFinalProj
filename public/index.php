@@ -7,6 +7,8 @@
 <html lang="en">
 <head>
 	<script src="assets/js/closet.js" defer></script>
+	<script src="assets/js/outfit-builder.js" defer></script>
+	<script src="assets/js/upload.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Outfit Selector</title>
@@ -26,6 +28,7 @@
         <section class="closet-panel" aria-labelledby="closet-heading">
             <h2 id="closet-heading">My Closet</h2>
             <?php require __DIR__ . '/../app/views/closet.php'; ?>
+            <?php require __DIR__ . '/../app/views/upload.php'; ?>
         </section>
     </main>
 </body>
