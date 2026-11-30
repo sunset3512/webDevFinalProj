@@ -51,7 +51,7 @@ try {
                             ?>
 
                             <figure class="garment-card">
-                                <img src="<?= $imagePath ?>" alt="<?= $name ?>">
+                                <img src="<?= $imagePath ?>" alt="<?= $name ?>" draggable="true">
                                 <figcaption><?= $name ?></figcaption>
                             </figure>
                         <?php endforeach; ?>
