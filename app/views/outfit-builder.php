@@ -1,10 +1,9 @@
-// left panel with model and drop panel
-// left panel with model and drop panel
 
 <div class = "outfit-builder">
-    <p>click and drag the clothes from your closet into our model</p>
+    <p>Click and drag the clothes from your closet onto our model</p>
 
     <div class = "model-stage">
+        
         <div class = "model-placeholder">
             the model 
         </div>
@@ -16,7 +15,7 @@
         </div>
 
         <div class = "outfit-slot" data-category = "bottoms">
-            <span>Pants</span>
+            <span>Bottoms</span>
             <img class="outfit-item" hidden alt="">
             <button class="remove-item" type="button" hidden>×</button>
         </div>
@@ -42,5 +41,4 @@
         Your outfit is empty.
     </p>
 </div>
-
 
