@@ -44,3 +44,41 @@ imageInput.addEventListener("change", () => {
     imagePreview.src = currentImageURL;
     previewContainer.hidden = false;
 });
+
+// remove background in browser before uploading images using library @imgly/background-removal
+imageInput.addEventListener("change", async () => {
+    const file = imageInput.files[0];
+    if(!file || file.type === "image/png" && file.name === "garment.png")
+        return;
+
+    const submitButton = document.querySelector("#upload-form button[type='submit']");
+    submitButton.disabled = true;
+    uploadMessage.textContent = "removing background... (the first time can take a minute)";
+
+    try{
+        const{ removeBackground } = await import(
+            "https://cdn.jsdelivr.net/npm/@imgly/background-removal/+esm"
+        );
+        const blob = await removeBackground(file);
+
+        // swap selected file for transparent PNG
+        const cleaned = new File([blob], "garment.png", { type: "image/png" });
+        const transfer = new DataTransfer();
+        transfer.items.add(cleaned);
+        imageInput.files = transfer.files;
+
+        // update the image preview
+        if (currentImageURL) URL.revokeObjectURL(currentImageURL);
+        currentImageURL = URL.createObjectURL(cleaned);
+        imagePreview.src = currentImageURL;
+
+        uploadMessage.textContent = "background removed.";
+    } 
+    catch(error){
+        console.error(error);
+        uploadMessage.textContent = "Couldn't remove the background from uploaded image. The original image will be uploaded instead.";
+    } 
+    finally{
+        submitButton.disabled = false;
+    }
+});
