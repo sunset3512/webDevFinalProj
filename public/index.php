@@ -1,11 +1,11 @@
 <?php
 
 // Handle garment uploads before rendering the page.
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
+if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
     $savedFile = null;
     $status = 'error';
 
-    try {
+    try{
         require_once __DIR__ . '/../app/db.php';
 
         $name = trim($_POST['name'] ?? '');
@@ -16,11 +16,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
 
         $categories = ['tops', 'bottoms', 'dresses', 'shoes'];
 
-        if ($name === '' || $color === '' || !in_array($category, $categories, true)) {
+        if($name === '' || $color === '' || !in_array($category, $categories, true)) {
             throw new RuntimeException('Missing garment details or invalid category.');
         }
 
-        if ($image === null || $image['error'] !== UPLOAD_ERR_OK) {
+        if($image === null || $image['error'] !== UPLOAD_ERR_OK) {
             throw new RuntimeException('PHP upload error: ' . ($image['error'] ?? 'no file'));
         }
 
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
         $imageInfo = getimagesize($image['tmp_name']);
         $extension = $extensions[$imageInfo['mime'] ?? ''] ?? null;
 
-        if ($extension === null) {
+        if($extension === null) {
             throw new RuntimeException('Choose a PNG, JPEG, or WebP image.');
         }
 
@@ -41,18 +41,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
             ? GARMENT_UPLOAD_DIR
             : __DIR__ . '/uploads';
 
-        if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
+        if(!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
             throw new RuntimeException('Could not create the uploads folder.');
         }
 
-        $filename = bin2hex(random_bytes(16)) . '.' . $extension;
-        $destination = $uploadDir . '/' . $filename;
-        $imagePath = 'uploads/' . $filename;
+        require_once __DIR__ . '/../app/background.php';
 
-        if (!move_uploaded_file($image['tmp_name'], $destination)) {
-            throw new RuntimeException('Could not save the uploaded image.');
+        $config = require __DIR__ . '/../app/config.local.php';
+        $apiKey = $config['removebg_api_key'] ?? null;
+        
+        if($apiKey) {
+            // when background removed, it must be saved as a PNG
+            $filename = bin2hex(random_bytes(16)) . '.png';
+            $destination = $uploadDir . '/' . $filename;
+            $imagePath = 'uploads/' . $filename;
+        
+            file_put_contents($destination, removeBackground($image['tmp_name'], $apiKey));
+        } 
+        else {
+            $filename = bin2hex(random_bytes(16)) . '.' . $extension;
+            $destination = $uploadDir . '/' . $filename;
+            $imagePath = 'uploads/' . $filename;
+        
+            if(!move_uploaded_file($image['tmp_name'], $destination)) {
+                throw new RuntimeException('Could not save the uploaded image.');
+            }
         }
-
+        
         $savedFile = $destination;
 
         $db = openDatabase();
