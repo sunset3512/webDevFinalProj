@@ -16,6 +16,11 @@
     grid-template-columns: 2rem minmax(0, 1fr) 2rem;
     align-items: center;
     gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1.5px solid #e598b3;
+    border-radius: 18px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
 }
 
 .closet-track {
@@ -121,6 +126,72 @@ header h1 {
 }
 
 .remove-item:hover {
+    background-color: #e598b3;
+    color: white;
+}
+
+#clear-outfit, #upload-form button[type="submit"] {
+    background-color: #f8b8d0;
+    color: #4a2533;
+    border: 2px solid #e598b3;
+    border-radius: 999px;
+    padding: 0.55rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.15 ease, transform 0.1s ease;
+}
+
+#clear-outfit:hover, #upload-form button[type="submit"]:hover {
+    background-color: #fdf0a6;
+    transform: translateY(-1px);
+}
+
+#builder-message, #upload-message {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.6rem;
+    color: #4a2533;
+}
+
+.closet-panel h3 {
+    margin: 0.75rem 0 0.4rem;
+    font-size: 1.05rem;
+}
+
+.garment-card {
+    flex: 0 0 105px;
+    background-color: white;
+    border: 1.5px solid #e598b3;
+    border-radius: 14px;
+    padding: 0.5rem;
+    text-align: center;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.garment-card:hover {
+    transform: translateY(-2px);
+    background-color: #fdf0a6;
+    cursor: grab;
+}
+
+.closet-arrow {
+    flex-shrink: 0;
+    width: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #e598b3;
+    background-color: #f8b8d0;
+    color: #4a2533;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.closet-arrow:hover {
     background-color: #e598b3;
     color: white;
 }
