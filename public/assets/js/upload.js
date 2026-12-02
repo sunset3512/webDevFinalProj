@@ -82,7 +82,7 @@ imageInput.addEventListener("change", async () => {
         submitButton.disabled = false;
     }
 });
-
+// mess with this for correct sizing. when garment slots don't size correctly, it is probably this.
 async function trimTransparent(blob, maxSize = 800) {
     const bitmap = await createImageBitmap(blob);
     const canvas = document.createElement("canvas");
