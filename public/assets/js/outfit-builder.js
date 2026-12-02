@@ -1,11 +1,27 @@
 // handles drag/drop logic and update model view
 
+const stage = document.querySelector(".model-stage");
+
 // designate the clothing slots
 const outfitSlots = document.querySelectorAll(".outfit-slot");
 
 // clear outfit button + message
 const clearButton = document.querySelector("#clear-outfit");
 const message = document.querySelector("#builder-message");
+
+function getSlot(category) {
+    return document.querySelector(`.outfit-slot[data-category="${category}"]`);
+}
+
+function clearSlot(slot) {
+    const img = slot.querySelector(".outfit-item");
+    img.removeAttribute("src");
+    img.alt = "";
+    img.hidden = true;
+    slot.querySelector(".remove-item").hidden = true;
+    slot.querySelector("span").hidden = false;
+}
+
 
 // detecting when someone is dragging images
 document.addEventListener("dragstart", (event) => {
@@ -29,46 +45,42 @@ document.addEventListener("dragstart", (event) => {
     event.dataTransfer.effectAllowed = "copy";
 });
 
-// letting it be dropped into an outfit slot
-outfitSlots.forEach((slot)=>{
-    slot.addEventListener("dragover", (event) => {
-        event.preventDefault();
-        event.dataTransfer.dropEffect = "copy";
-    });
+// the category picks the slot, and you drag it onto
+stage.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+});
 
-    slot.addEventListener("drop", (event) => {
-        event.preventDefault();
+stage.addEventListener("drop", (event) => {
+    event.preventDefault();
 
-        let clothing;
-        try{
-            clothing = JSON.parse(
-                event.dataTransfer.getData("text/plain")
-            );
-        }
-        catch {
-            return;
-        }
+    let clothing;
+    try {
+        clothing = JSON.parse(event.dataTransfer.getData("text/plain"));
+    } 
+    catch {
+        return;
+    }
 
-        // keeping things in the right place, i.e. pants can't go in the tops section
-        if(clothing.category !== slot.dataset.category) {
-            message.textContent = "That is not the correct clothing slot.";
-            return;
-        }
+    const slot = getSlot(clothing.category);
+    if(!slot) return;
 
-        const outfitImage = slot.querySelector(".outfit-item");
-        const removeButton = slot.querySelector(".remove-item");
-        const label = slot.querySelector("span");
+    // a dress replaces top + bottoms; a top or bottoms replaces the dress
+    if (clothing.category === "dresses") {
+        clearSlot(getSlot("tops"));
+        clearSlot(getSlot("bottoms"));
+    } else if (clothing.category === "tops" || clothing.category === "bottoms") {
+        clearSlot(getSlot("dresses"));
+    }
 
-        outfitImage.src = clothing.image;
-        outfitImage.alt = clothing.name;
-        outfitImage.hidden = false;
-        
-        removeButton.hidden = false;
-        label.hidden = true;
+    const img = slot.querySelector(".outfit-item");
+    img.src = clothing.image;
+    img.alt = clothing.name;
+    img.hidden = false;
+    slot.querySelector(".remove-item").hidden = false;
+    slot.querySelector("span").hidden = true;
 
-        message.textContent = clothing.name + "is now added to your outfit.";
-            
-    });
+    message.textContent = clothing.name + " is now added to your outfit.";
 });
 
 // removing just one item
