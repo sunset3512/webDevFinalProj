@@ -1,4 +1,5 @@
 <?php
+// add another background removing option
 function removeBackground(string $sourcePath, string $apiKey): string{
     $curl = curl_init('https://api.remove.bg/v1.0/removebg');
     curl_setopt_array($curl, [
