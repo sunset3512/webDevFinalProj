@@ -32,6 +32,7 @@
     .model-stage .outfit-slot[data-category="bottoms"] {
         top: 46%; height: 41%; left: 25%; width: 50%;
     }
+    /* change both of these, and find the other sizing problem */
     .model-stage .outfit-slot[data-category="dresses"] {
         top: 20%; height: 52%; left: 18%; width: 64%; z-index: 3;
     }
