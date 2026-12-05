@@ -1,5 +1,30 @@
 <?php
 
+// connecting login
+require_once __DIR__ . '/../app/auth.php';
+
+$userId = currentUserId();
+
+if ($userId === null) {
+    header('Location: login.php', true, 303);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!validFormToken()) {
+        http_response_code(403);
+        exit('Please reload the page and try again.');
+    }
+
+    if (isset($_POST['logout'])) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+        header('Location: login.php', true, 303);
+        exit;
+    }
+}
+
+
 // Handle garment uploads before rendering the page.
 if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
     $savedFile = null;
@@ -72,10 +97,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
 
         $db = openDatabase();
         $statement = $db->prepare(
-            'INSERT INTO garments (name, category, color, subtype, image_path)
-             VALUES (?, ?, ?, ?, ?)'
+            'INSERT INTO garments (name, category, color, subtype, image_path,
+user_id)
+             VALUES (?, ?, ?, ?, ?, ?)'
         );
-        $statement->bind_param('sssss', $name, $category, $color, $subtype, $imagePath);
+        $statement->bind_param('sssssi', $name, $category, $color, $subtype,
+$imagePath, $userId);
         $statement->execute();
 
         $status = 'success';
@@ -107,6 +134,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_garment'])) {
 <body>
     <header>
         <h1>Outfit Selector</h1>
+
+		<form method="post" action="index.php">
+        	<input type="hidden" name="form_token" value="<?= formToken() ?>">
+        	<button type="submit" name="logout" value="1">Sign out</button>
+    	</form>
     </header>
 
     <main class="outfit-layout">

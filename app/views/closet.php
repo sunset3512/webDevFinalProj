@@ -13,7 +13,7 @@ $garmentsByCategory = [];
 
 try {
     $db = openDatabase();
-    $garments = readGarments($db);
+    $garments = readGarments($db, $userId);
 
     // Group each garment under its category.
     foreach ($garments as $garment) {

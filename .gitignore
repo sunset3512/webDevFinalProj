@@ -3,4 +3,5 @@
 /app/config.local.php
 !/database/schema.sql
 !/database/seed.sql
+!/database/add_accounts.sql
 public/uploads/

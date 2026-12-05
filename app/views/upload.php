@@ -6,6 +6,7 @@
           method="POST"
           enctype="multipart/form-data">
 		<input type="hidden" name="upload_garment" value="1">
+		<input type="hidden" name="form_token" value="<?= formToken() ?>">
 
         <label for="clothing-name">
             Clothing Item name: 

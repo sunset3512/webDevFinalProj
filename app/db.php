@@ -18,11 +18,27 @@ function openDatabase(): mysqli
     return $db;
 }
 
-function readGarments(mysqli $db): array
+function readGarments(mysqli $db, int $userId): array
 {
-    $result = $db->query(
-        'SELECT name, category, image_path FROM garments ORDER BY name'
+    $statement = $db->prepare(
+        'SELECT name, category, image_path
+         FROM garments
+         WHERE user_id = ?
+         ORDER BY name'
     );
+    $statement->bind_param('i', $userId);
+    $statement->execute();
+    $statement->bind_result($name, $category, $imagePath);
 
-    return $result->fetch_all(MYSQLI_ASSOC);
+    $garments = [];
+
+    while ($statement->fetch()) {
+        $garments[] = [
+            'name' => $name,
+            'category' => $category,
+            'image_path' => $imagePath,
+        ];
+    }
+
+    return $garments;
 }
