@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1>Outfit Selector</h1>
     </header>
 
-    <main class="outfit-layout">
+    <main class="auth-layout">
         <?php foreach (['login' => 'Sign in', 'signup' => 'Create an account'] as $action => $title): ?>
             <section>
                 <h2><?= $title ?></h2>

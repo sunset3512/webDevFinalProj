@@ -195,3 +195,117 @@ header h1 {
     background-color: #e598b3;
     color: white;
 }
+
+/* login css */
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 780px;
+    margin: 3.5rem auto;
+    padding: 2.5rem;
+    background-color: white;
+    border: 2px solid #e598b3;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(74, 37, 51, 0.08);
+}
+
+.auth-layout section:first-of-type {
+    border-right: 1.5px solid #f2d1de;
+    padding-right: 2.5rem;
+}
+
+.auth-layout h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.4rem;
+    color: #4a2533;
+}
+
+.auth-layout form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-layout label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: #4a2533;
+}
+
+.auth-layout input:not([type]), .auth-layout input[type="password"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 0.95rem;
+    margin-bottom: 1.1rem;
+    border: 1.5px solid #e598b3;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #4a2533;
+    background-color: #fffbfc;
+}
+
+.auth-layout input:focus {
+    outline: none;
+    border-color: #d97ba0;
+    box-shadow: 0 0 0 3px rgba(248, 184, 208, 0.45);
+}
+
+.auth-layout button {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-top: 0.35rem;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    background-color: #e598b3;
+    color: white;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.auth-layout button:hover {
+    background-color: #d97ba0;
+    transform: translateY(-1px);
+}
+
+.auth-layout section:last-of-type button {
+    background-color: #f8b8d0;
+    color: #4a2533;
+    border: 1.5px solid #e598b3;
+}
+
+.auth-layout section:last-of-type button:hover {
+    background-color: #f3a4c2;
+}
+
+.auth-layout p[role="alert"] {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background-color: #ffe3ec;
+    border: 1.5px solid #d97ba0;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+@media (max-width: 720px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 1.75rem;
+    }
+
+    .auth-layout section:first-of-type {
+        border-right: none;
+        border-bottom: 1.5px solid #f3d1de;
+        padding-right: 0;
+        padding-bottom: 2rem;
+    }
+
+}
