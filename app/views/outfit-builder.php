@@ -32,18 +32,33 @@
     .model-stage .outfit-slot[data-category="bottoms"] {
         top: 46%; height: 41%; left: 25%; width: 50%;
     }
-    /* change both of these, and find the other sizing problem */
     .model-stage .outfit-slot[data-category="dresses"] {
-        top: 20%; height: 52%; left: 18%; width: 64%; z-index: 3;
+        top: 20%; height: 80%; left: 5%; width: 65%; z-index: 3;
     }
     .model-stage .outfit-slot[data-category="shoes"] {
-        top: 84%; height: 14%; left: 25%; width: 50%; align-items: center;
+        top: 84%; height: 18%; left: 25%; width: 70%; align-items: center;
     }
-    .model-stage .outfit-item {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center top;
+    .model-stage .outfit-slot[data-category="dresses"] {
+    top: 12%;
+    height: 70%;
+    left: 5%;
+    width: 90%;
+    z-index: 3;
+    }
+
+    .model-stage .outfit-slot[data-category="shoes"] {
+        top: 80%;
+        height: 19%;
+        left: 5%;
+        width: 90%;
+        align-items: center;
+    }
+
+    .model-stage .outfit-slot[data-category="dresses"] .outfit-item,
+    .model-stage .outfit-slot[data-category="shoes"] .outfit-item {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     }
     .model-stage .outfit-slot[data-category="shoes"] .outfit-item {
         object-position: center;
@@ -55,7 +70,7 @@
         z-index: 4;
         pointer-events: auto;
     }
-    /* when we add model
+    /* if we want to add a model, we could put it here. though I don't think we need it.
     .model-stage .model-figure {
         object-fit: contain;
     }*/
