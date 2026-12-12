@@ -61,6 +61,8 @@ imageInput.addEventListener("change", async () => {
         );
         const blob = await removeBackground(file);
 
+        const trimmedBlob = await trimTransparent(blob);
+
         // swap selected file for transparent PNG
         const cleaned = new File([blob], "garment.png", { type: "image/png" });
         const transfer = new DataTransfer();
