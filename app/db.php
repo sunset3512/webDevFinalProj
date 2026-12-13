@@ -21,14 +21,14 @@ function openDatabase(): mysqli
 function readGarments(mysqli $db, int $userId): array
 {
     $statement = $db->prepare(
-        'SELECT name, category, image_path
+        'SELECT name, category, image_path, color, subtype
          FROM garments
          WHERE user_id = ?
          ORDER BY name'
     );
     $statement->bind_param('i', $userId);
     $statement->execute();
-    $statement->bind_result($name, $category, $imagePath);
+    $statement->bind_result($name, $category, $imagePath, $color, $subtype);
 
     $garments = [];
 
@@ -37,6 +37,8 @@ function readGarments(mysqli $db, int $userId): array
             'name' => $name,
             'category' => $category,
             'image_path' => $imagePath,
+			'color' => $color,
+			'subtype' => $subtype
         ];
     }
 

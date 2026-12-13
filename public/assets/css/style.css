@@ -130,7 +130,9 @@ header h1 {
     color: white;
 }
 
-#clear-outfit, #upload-form button[type="submit"] {
+#clear-outfit, 
+#upload-form button[type="submit"], 
+.closet-filters button[type="submit"] {
     background-color: #f8b8d0;
     color: #4a2533;
     border: 2px solid #e598b3;
@@ -139,10 +141,12 @@ header h1 {
     font-weight: 700;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: background-color 0.15 ease, transform 0.1s ease;
+    transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-#clear-outfit:hover, #upload-form button[type="submit"]:hover {
+#clear-outfit:hover, 
+#upload-form button[type="submit"]:hover,
+.closet-filters button[type="sunmit"]:hover {
     background-color: #fdf0a6;
     transform: translateY(-1px);
 }
@@ -368,14 +372,17 @@ header button[name="logout"]:hover {
     margin-top: 1rem;
 }
 
-#upload-form label {
+#upload-form label,
+.closet-filters label {
     font-size: 0.85rem;
     font-weight: 700;
     color: #4a2533;
     margin-bottom: 0.15rem;
 }
 
-#upload-form input[type="text"], #upload-form select {
+#upload-form input[type="text"], 
+#upload-form select, 
+.closet-filters select {
     box-sizing: border-box;
     width: 100%;
     padding: 0.6rem 0.85rem;
@@ -387,7 +394,9 @@ header button[name="logout"]:hover {
     background-color: white;
 }
 
-#upload-form input[type="text"]:focus, #upload-form select:focus {
+#upload-form input[type="text"]:focus, 
+#upload-form select:focus, 
+.closet-filters select:focus {
     outline: none;
     border-color: #d97ba0;
     box-shadow: 0 0 0 3px rgba(248, 184, 208, 0.4);
@@ -447,4 +456,29 @@ header button[name="logout"]:hover {
     font-size: 0.85rem;
     font-weight: 600;
     color: #4a2533;
+}
+
+/* Closet filters */
+.closet-filters {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+    padding: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1.5px solid #e598b3;
+    border-radius: 18px;
+}
+
+.closet-filters button[type="submit"] {
+    justify-self: start;
+}
+
+.closet-filters a {
+    justify-self: start;
+    color: #4a2533;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
 }
